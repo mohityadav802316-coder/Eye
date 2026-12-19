@@ -1,0 +1,156 @@
+name: Android CI & APK Release
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Test, Lint & Build APKs
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '8.9'
+
+      - name: Determine Gradle runner and validate wrapper
+        id: gradle_runner
+        run: |
+          if [ -f "gradle/wrapper/gradle-wrapper.jar" ]; then
+            chmod +x gradlew
+            echo "cmd=./gradlew" >> "$GITHUB_OUTPUT"
+            echo "Using repository Gradle wrapper (./gradlew)."
+          else
+            echo "cmd=gradle" >> "$GITHUB_OUTPUT"
+            echo "::notice::gradle/wrapper/gradle-wrapper.jar not committed; using pinned Gradle 8.9 from setup-gradle."
+          fi
+
+      - name: Verify Gradle configuration
+        run: ${{ steps.gradle_runner.outputs.cmd }} --version
+
+      - name: Decode optional release signing keystore
+        id: signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASSWORD" ]; then
+            KEYSTORE_PATH="$RUNNER_TEMP/nexus-release.jks"
+            printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_PATH"
+            echo "KEYSTORE_FILE=$KEYSTORE_PATH" >> "$GITHUB_ENV"
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+            echo "Release keystore configured from repository secrets."
+          else
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::No release keystore secrets set. Release APK will be built unsigned; debug APK is directly installable."
+          fi
+
+      - name: Run unit tests
+        run: ${{ steps.gradle_runner.outputs.cmd }} testDebugUnitTest --stacktrace
+
+      - name: Run Android Lint
+        run: ${{ steps.gradle_runner.outputs.cmd }} lintDebug --stacktrace
+
+      - name: Build Debug APK
+        run: ${{ steps.gradle_runner.outputs.cmd }} assembleDebug --stacktrace
+
+      - name: Build Release APK
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: ${{ steps.gradle_runner.outputs.cmd }} assembleRelease --stacktrace
+
+      - name: Verify APK outputs & generate SHA-256 checksums
+        id: verify_apks
+        run: |
+          mkdir -p artifacts
+          DEBUG_APK="app/build/outputs/apk/debug/app-debug.apk"
+          if [ ! -f "$DEBUG_APK" ]; then
+            echo "::error::Expected debug APK missing at $DEBUG_APK"
+            exit 1
+          fi
+          cp "$DEBUG_APK" "artifacts/nexus-villain-eye-3d-debug.apk"
+
+          if [ -f "app/build/outputs/apk/release/app-release.apk" ]; then
+            cp "app/build/outputs/apk/release/app-release.apk" "artifacts/nexus-villain-eye-3d-release.apk"
+          elif [ -f "app/build/outputs/apk/release/app-release-unsigned.apk" ]; then
+            cp "app/build/outputs/apk/release/app-release-unsigned.apk" "artifacts/nexus-villain-eye-3d-release-unsigned.apk"
+          else
+            echo "::error::Expected release APK missing in app/build/outputs/apk/release/"
+            exit 1
+          fi
+
+          cd artifacts
+          sha256sum *.apk > SHA256SUMS.txt
+          ls -lh
+          cat SHA256SUMS.txt
+
+      - name: Upload test & lint reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-reports
+          if-no-files-found: ignore
+          path: |
+            app/build/reports/tests/testDebugUnitTest/
+            app/build/reports/lint-results-debug.html
+            app/build/reports/lint-results-debug.xml
+
+      - name: Upload APK artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexus-villain-eye-3d-apks
+          if-no-files-found: error
+          retention-days: 30
+          path: |
+            artifacts/*.apk
+            artifacts/SHA256SUMS.txt
+
+      - name: Clean up temporary keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/nexus-release.jks"
+
+      - name: Publish GitHub Release on version tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v3
+        with:
+          generate_release_notes: true
+          draft: false
+          prerelease: false
+          files: |
+            artifacts/*.apk
+            artifacts/SHA256SUMS.txt

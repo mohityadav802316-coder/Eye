@@ -1,0 +1,46 @@
+NEXUS — VILLAIN EYE 3D LIVE WALLPAPER
+Copyright 2026 NEXUS — VILLAIN EYE 3D Contributors
+
+This product is an original, integrated Android Live Wallpaper application
+licensed under the Apache License, Version 2.0. No third-party source code
+was copied wholesale into this repository.
+
+Architectural References & License Notes
+----------------------------------------
+1. Android WallpaperService & Platform Samples
+   - https://developer.android.com/reference/android/service/wallpaper/WallpaperService
+   - https://github.com/android/platform-samples
+   - License: Apache License, Version 2.0
+   - Reference usage: Standard WallpaperService lifecycle, Engine visibility
+     handling, and WallpaperManager picker integration patterns.
+
+2. ShaderEditor (by Markus Fisch)
+   - https://github.com/markusfisch/ShaderEditor
+   - License: MIT License
+   - Reference usage: Studied sensor uniform binding conventions and power-
+     conscious OpenGL shader wallpaper rendering lifecycle.
+
+3. OpenGL ES Reference & Other Cited Repositories
+   - MerceMay/VelaWall, pragarocks/ParallaxWallpaper, and
+     xuchuwei/ShaderWallpaper could not be independently verified in public
+     GitHub indexes at build time, so no code or assets from those repositories
+     are included or reused.
+   - Paul-Hi/Tiles: Reviewed solely as an OpenGL ES concept reference; no code
+     was copied.
+
+Core Libraries (retrieved via Maven/Google repositories during build)
+-----------------------------------------------------------------------
+- AndroidX Core KTX, Lifecycle, Activity Compose, ExifInterface,
+  Jetpack Compose & Material 3 (Apache License, Version 2.0)
+- TensorFlow Lite Runtime (`org.tensorflow:tensorflow-lite:2.17.0`,
+  Apache License, Version 2.0)
+- Kotlin Standard Library (Apache License, Version 2.0)
+- JUnit 4 (Eclipse Public License 1.0, test scope only)
+
+Optional On-Device AI Depth Model (not bundled as binary weights)
+-----------------------------------------------------------------------
+- MiDaS v2.1 Small (`midas_v2_1_small.tflite`, Intel ISL)
+  License: MIT License
+  Users may place the file in `app/src/main/assets/` before building or
+  import it offline from device storage inside the 2D -> 3D Studio tab.
+

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="amoled_black">#FF000000</color>
+    <color name="obsidian_surface">#FF0B0B0D</color>
+    <color name="crimson_core">#FFE50914</color>
+    <color name="crimson_glow">#FFFF1E2D</color>
+    <color name="steel_text">#FFE6E6EA</color>
+    <color name="steel_muted">#FF8A8A94</color>
+</resources>

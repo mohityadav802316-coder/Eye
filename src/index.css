@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    background-color: #000000;
+    color: #ececf0;
+    min-height: 100%;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #2c2c34 #09090b;
+  }
+}

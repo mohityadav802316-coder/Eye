@@ -1,0 +1,6 @@
+{
+  "name": "NEXUS — Villain Eye 3D (Android Project)",
+  "description": "Complete open-source Android Live Wallpaper project bundle (Kotlin, OpenGL ES 3.0, GLSL shaders, Jetpack Compose, GitHub Actions CI/CD) ready to export and compile into an installable APK.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

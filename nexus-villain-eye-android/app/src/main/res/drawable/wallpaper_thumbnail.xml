@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="480dp"
+    android:viewportWidth="320"
+    android:viewportHeight="480">
+    <path
+        android:fillColor="#000000"
+        android:pathData="M0,0h320v480h-320z" />
+    <!-- Subtle dark crimson ambient aura -->
+    <path
+        android:fillColor="#1F0306"
+        android:pathData="M160,120 A120,120 0 1,0 160,360 A120,120 0 1,0 160,120 Z" />
+    <path
+        android:fillColor="#3A060A"
+        android:pathData="M160,155 A85,85 0 1,0 160,325 A85,85 0 1,0 160,155 Z" />
+    <!-- Metallic HUD reticle arcs -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#4D1116"
+        android:strokeWidth="1.2"
+        android:pathData="M45,240 A115,115 0 0,1 160,125" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#4D1116"
+        android:strokeWidth="1.2"
+        android:pathData="M275,240 A115,115 0 0,1 160,355" />
+    <!-- Armored eye opening -->
+    <path
+        android:fillColor="#121216"
+        android:strokeColor="#44444E"
+        android:strokeWidth="2.5"
+        android:pathData="M46,240 C92,168 228,168 274,240 C228,312 92,312 46,240 Z" />
+    <!-- Deep red iris -->
+    <path
+        android:fillColor="#6B0308"
+        android:strokeColor="#FF1E2D"
+        android:strokeWidth="2.5"
+        android:pathData="M160,192 A48,48 0 1,0 160,288 A48,48 0 1,0 160,192 Z" />
+    <path
+        android:fillColor="#C40711"
+        android:pathData="M160,206 A34,34 0 1,0 160,274 A34,34 0 1,0 160,206 Z" />
+    <path
+        android:fillColor="#FF2E38"
+        android:pathData="M160,217 A23,23 0 1,0 160,263 A23,23 0 1,0 160,217 Z" />
+    <!-- Pupil -->
+    <path
+        android:fillColor="#020000"
+        android:pathData="M160,224 A16,16 0 1,0 160,256 A16,16 0 1,0 160,224 Z" />
+    <!-- Specular glint -->
+    <path
+        android:fillColor="#FFD0D3"
+        android:pathData="M142,217 A7,7 0 1,0 142,231 A7,7 0 1,0 142,217 Z" />
+    <!-- Beveled eyelid glowing seams -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF202E"
+        android:strokeWidth="1.5"
+        android:pathData="M62,226 C110,178 210,178 258,226" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#78070D"
+        android:strokeWidth="1.4"
+        android:pathData="M68,255 C115,302 205,302 252,255" />
+</vector>

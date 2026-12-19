@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer armored socket arc -->
+    <path
+        android:fillColor="#141418"
+        android:strokeColor="#3A3A44"
+        android:strokeWidth="1.5"
+        android:pathData="M18,54 C30,34 78,34 90,54 C78,74 30,74 18,54 Z" />
+    <!-- Glowing red iris ring -->
+    <path
+        android:fillColor="#8C050C"
+        android:strokeColor="#FF202F"
+        android:strokeWidth="1.8"
+        android:pathData="M54,39 A15,15 0 1,0 54,69 A15,15 0 1,0 54,39 Z" />
+    <!-- Inner crimson energy ring -->
+    <path
+        android:fillColor="#E50914"
+        android:pathData="M54,44 A10,10 0 1,0 54,64 A10,10 0 1,0 54,44 Z" />
+    <!-- Abyssal pupil -->
+    <path
+        android:fillColor="#030000"
+        android:pathData="M54,48 A6,6 0 1,0 54,60 A6,6 0 1,0 54,48 Z" />
+    <!-- Corneal specular glint -->
+    <path
+        android:fillColor="#FFB5B9"
+        android:pathData="M48,46 A2.6,2.6 0 1,0 48,51.2 A2.6,2.6 0 1,0 48,46 Z" />
+    <!-- Upper & lower metallic eyelid bevel slits -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF2A38"
+        android:strokeWidth="0.9"
+        android:pathData="M24,49 C38,37 70,37 84,49" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#7A0B12"
+        android:strokeWidth="0.8"
+        android:pathData="M26,59 C40,70 68,70 82,59" />
+</vector>
